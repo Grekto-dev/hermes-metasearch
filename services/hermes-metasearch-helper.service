@@ -1,0 +1,22 @@
+[Unit]
+Description=Local ranking and page reader for Hermes Metasearch (loopback only)
+
+[Service]
+ExecStart="@BASE@/venv-ranker/bin/python" -I "@BASE@/server.py"
+Environment="METASEARCH_MODELS=@BASE@/models" METASEARCH_HELPER_PORT=@PORT@
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=3G
+Nice=5
+
+[Install]
+WantedBy=default.target

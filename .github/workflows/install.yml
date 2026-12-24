@@ -1,0 +1,50 @@
+name: install
+# A real installation on clean Linux and Windows machines: Hermes v1.1.0 from its own repository, then this plugin.
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+permissions: {contents: read}
+env: {HERMES_COMMIT: 064c0c9df2d1df27a813b5978bcd11fd757dcb2d}
+jobs:
+  tests:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest], python: ["3.12", "3.14"]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "${{ matrix.python }}"}
+      - run: python -m pip install -q pytest httpx pydantic
+      - run: python -m pytest -q --import-mode=importlib --rootdir=tests tests
+      - name: Local services, from download to removal
+        run: python tests/smoke_local.py
+  hermes:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with: {repository: NousResearch/hermes-agent, ref: "${{ env.HERMES_COMMIT }}", path: hermes-source}
+      - name: Hermes (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          bash hermes-source/scripts/install.sh --commit "$HERMES_COMMIT" --non-interactive --skip-browser --skip-computer-use --no-gateway-service
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Hermes (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          & .\hermes-source\scripts\install.ps1 -Commit $env:HERMES_COMMIT -NonInteractive -SkipBrowser -SkipComputerUse -NoGatewayService
+          $user = [Environment]::GetEnvironmentVariable('Path', 'User')
+          $user -split ';' | Where-Object { $_ } | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - name: Plugin
+        run: |
+          hermes plugins install ${{ github.repository }} --ref ${{ github.sha }} --enable
+          hermes metasearch setup
+          hermes metasearch status
+      - name: One search through the plugin
+        run: hermes metasearch search "SQLite write-ahead logging" --limit 3
+      - name: Removal
+        run: |
+          hermes metasearch setup --remove --purge
+          hermes plugins remove metasearch

@@ -1,0 +1,29 @@
+# Local SearXNG for Hermes Metasearch: loopback only, JSON API enabled.
+use_default_settings:
+  engines:
+    keep_only: [duckduckgo, duckduckgo news, yahoo, bing news, openalex, semantic scholar, crossref, arxiv]
+general:
+  instance_name: hermes-metasearch
+  enable_metrics: true
+server:
+  bind_address: "127.0.0.1"
+  port: @PORT@
+  secret_key: "@SECRET@"
+  limiter: false
+  image_proxy: false
+  public_instance: false
+search:
+  safe_search: 0
+  formats: [html, json]
+outgoing:
+  request_timeout: 5.0
+  max_request_timeout: 8.0
+engines:
+  - {name: duckduckgo, disabled: false, inactive: false}
+  - {name: duckduckgo news, disabled: false, inactive: false}
+  - {name: yahoo, disabled: false, inactive: false}
+  - {name: bing news, disabled: false, inactive: false}
+  - {name: openalex, disabled: false, inactive: false}
+  - {name: semantic scholar, disabled: false, inactive: false}
+  - {name: crossref, disabled: false, inactive: false}
+  - {name: arxiv, disabled: false, inactive: false}

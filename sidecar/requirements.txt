@@ -1,0 +1,7 @@
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy==2.5.5; python_version >= "3.12"
+numpy<2.5; python_version < "3.12"
+trafilatura==2.4.0
+pypdf==7.4.2
+pypdfium2==5.16.0

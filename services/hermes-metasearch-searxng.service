@@ -1,0 +1,25 @@
+[Unit]
+Description=SearXNG for Hermes Metasearch (loopback only)
+After=network-online.target
+
+[Service]
+WorkingDirectory=@BASE@/searxng
+Environment="SEARXNG_SETTINGS_PATH=@BASE@/etc/searxng-settings.yml" PYTHONUTF8=1
+ExecStart="@BASE@/venv-searxng/bin/python" -m searx.webapp
+# Its warnings quote the search text. Engine failures still reach the plugin through the JSON answer.
+StandardOutput=null
+StandardError=null
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+MemoryMax=1G
+Nice=5
+
+[Install]
+WantedBy=default.target

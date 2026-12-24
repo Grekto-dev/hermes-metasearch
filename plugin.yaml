@@ -1,0 +1,31 @@
+name: metasearch
+label: Metapesquisa híbrida
+version: "1.0.0"
+manifest_version: 2
+description: >-
+  Hybrid metasearch behind Hermes' own web_search and web_extract. Asks several free indexes at once (Exa, Parallel, Perplexity
+  through the Nous login, Keenable, a local SearXNG, OpenAlex, Semantic Scholar and others), merges and deduplicates the answers,
+  re-ranks them with a local model and searches again when the first round is thin. Adds web_research for deep questions.
+  Disclosure: queries and page addresses go to those services; no paid route is used.
+author: Grekto-dev
+license: MIT
+kind: standalone
+requires_hermes: ">=1.0.3"
+provides_web_providers:
+  - metasearch
+provides_tools:
+  - web_research
+optional_env:
+  - {name: EXA_API_KEY, description: "Exa key (free plan: US$10 of credit a month, about 1 400 searches)", url: "https://dashboard.exa.ai/api-keys", password: true}
+  - {name: KEENABLE_API_KEY, description: "Keenable key (free plan: 100 000 requests/month)", url: "https://app.keenable.ai/signup", password: true}
+  - {name: TINYFISH_API_KEY, description: "TinyFish key (Search and Fetch are free)", url: "https://agent.tinyfish.ai/api-keys", password: true}
+  - {name: TAVILY_API_KEY, description: "Tavily key (free plan: 1 000 credits/month)", url: "https://app.tavily.com/home", password: true}
+  - {name: OPENALEX_API_KEY, description: "OpenAlex key (free: about 1 000 searches/day)", url: "https://openalex.org/settings/api", password: true}
+  - {name: SEMANTIC_SCHOLAR_API_KEY, description: "Semantic Scholar key (free)", url: "https://www.semanticscholar.org/product/api", password: true}
+  - {name: BRAVE_SEARCH_API_KEY, description: "Brave Search key (monthly credit, asks for a card)", url: "https://brave.com/search/api/", password: true}
+config_schema:
+  depth: {type: str, default: auto, choices: [auto, quick, standard, deep], label: "Profundidade padrão", description: "auto escolhe pelo tipo de pergunta"}
+  disabled_providers: {type: list, default: [], label: "Provedores desativados", description: "Nomes como em `hermes metasearch status`"}
+  searxng_url: {type: str, default: "http://127.0.0.1:8888", label: "Endereço do SearXNG", description: "Vazio desativa"}
+  helper_url: {type: str, default: "http://127.0.0.1:8899", label: "Endereço do reclassificador local", description: "Vazio usa apenas ordenação lexical"}
+  cache_minutes: {type: int, default: 30, label: "Cache de respostas (minutos)", description: "Reaproveita respostas dos índices e poupa cota"}

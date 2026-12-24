@@ -1,0 +1,40 @@
+{
+ "dev": [
+  {"id":"d01","cat":"juridico","q":"STF tese responsabilidade civil das plataformas digitais artigo 19 do Marco Civil","need":"Teor da tese fixada pelo STF sobre o art. 19 do Marco Civil da Internet e seus ajustes posteriores"},
+  {"id":"d02","cat":"juridico","q":"prazo prescricional ação de repetição de indébito tarifa bancária STJ","need":"Qual o prazo de prescrição aplicado pelo STJ à repetição de indébito de tarifas/serviços bancários"},
+  {"id":"d03","cat":"cientifico","q":"efeitos da semaglutida na redução de eventos cardiovasculares em pacientes sem diabetes","need":"Evidência clínica (ex.: SELECT) sobre semaglutida e eventos cardiovasculares em pessoas sem diabetes"},
+  {"id":"d04","cat":"academico","q":"revisão da literatura sobre evasão escolar no ensino médio brasileiro","need":"Estudos e revisões acadêmicas sobre evasão no ensino médio no Brasil"},
+  {"id":"d05","cat":"tecnico","q":"sqlite WAL mode database is locked multiple processes busy_timeout","need":"Como evitar 'database is locked' com WAL e vários processos no SQLite"},
+  {"id":"d06","cat":"tecnico","q":"como configurar serviço systemd de usuário para iniciar no boot sem login","need":"Como fazer um serviço systemd --user iniciar no boot (linger)"},
+  {"id":"d07","cat":"recente","q":"últimas notícias reforma tributária IBS CBS regulamentação dezembro 2026","need":"Notícias recentes (fim de 2026) sobre a regulamentação do IBS/CBS"},
+  {"id":"d08","cat":"recente","q":"decisão do Copom sobre a taxa Selic dezembro 2026","need":"Resultado da reunião do Copom de dezembro de 2026"},
+  {"id":"d09","cat":"geral-pt","q":"melhores trilhas da Chapada Diamantina para iniciantes","need":"Trilhas fáceis na Chapada Diamantina com informações práticas"},
+  {"id":"d10","cat":"geral-en","q":"why did the Bronze Age collapse happen current scholarly views","need":"Current scholarly explanations of the Late Bronze Age collapse"}
+ ],
+ "test": [
+  {"id":"t01","cat":"juridico","q":"jurisprudência STJ dano moral por negativação indevida valor da indenização","need":"Decisões/súmulas do STJ sobre dano moral por negativação indevida e valores"},
+  {"id":"t02","cat":"juridico","q":"LGPD base legal legítimo interesse guia ANPD","need":"Orientação oficial da ANPD sobre legítimo interesse como base legal"},
+  {"id":"t03","cat":"juridico","q":"usucapião extrajudicial requisitos provimento CNJ","need":"Requisitos da usucapião extrajudicial e norma do CNJ vigente"},
+  {"id":"t04","cat":"juridico","q":"juiz das garantias STF decisão implementação prazo","need":"O que o STF decidiu sobre o juiz das garantias e prazo de implantação"},
+  {"id":"t05","cat":"cientifico","q":"microplásticos no cérebro humano evidências estudo","need":"Estudos sobre presença de microplásticos em tecido cerebral humano e críticas"},
+  {"id":"t06","cat":"cientifico","q":"room temperature superconductivity replication attempts LK-99 results","need":"Replication results for LK-99 and conclusion"},
+  {"id":"t07","cat":"cientifico","q":"vacina dengue Butantan eficácia ensaio clínico fase 3","need":"Resultados de eficácia da vacina do Butantan contra dengue"},
+  {"id":"t08","cat":"academico","q":"impacto do Bolsa Família na mortalidade infantil estudos","need":"Estudos quantitativos sobre Bolsa Família e mortalidade infantil"},
+  {"id":"t09","cat":"academico","q":"reciprocal rank fusion versus learned reranking for hybrid retrieval papers","need":"Papers comparing RRF and learned fusion/reranking in hybrid retrieval"},
+  {"id":"t10","cat":"academico","q":"letramento racial na formação de professores artigos","need":"Artigos acadêmicos brasileiros sobre letramento racial e formação docente"},
+  {"id":"t11","cat":"tecnico","q":"python asyncio TaskGroup cancel remaining tasks on first result","need":"How to cancel the remaining tasks in a TaskGroup when one finishes"},
+  {"id":"t12","cat":"tecnico","q":"postgresql índice parcial versus índice composto quando usar","need":"Quando usar índice parcial ou composto no PostgreSQL"},
+  {"id":"t13","cat":"tecnico","q":"onnxruntime int8 quantization avx512 vnni slower than fp32","need":"Why int8 ONNX models can be slower and how to quantize for VNNI"},
+  {"id":"t14","cat":"tecnico","q":"nginx proxy_pass websocket conexão cai após 60 segundos","need":"Por que o websocket cai em 60s no nginx e como ajustar"},
+  {"id":"t15","cat":"recente","q":"novo salário mínimo 2027 valor decreto","need":"Valor do salário mínimo de 2027 e norma"},
+  {"id":"t16","cat":"recente","q":"latest Python 3.15 release features and status December 2026","need":"Status and main features of Python 3.15 as of late 2026"},
+  {"id":"t17","cat":"recente","q":"julgamento STF pejotização tema 1389 andamento","need":"Situação atual do julgamento do Tema 1389 (pejotização)"},
+  {"id":"t18","cat":"recente","q":"resultado COP31 acordo final principais decisões","need":"Principais resultados da COP31 (nov. 2026)"},
+  {"id":"t19","cat":"geral-pt","q":"como declarar aluguel recebido do exterior no carnê-leão","need":"Procedimento para declarar aluguel do exterior no carnê-leão"},
+  {"id":"t20","cat":"geral-pt","q":"diferença entre bomba de calor e ar condicionado inverter consumo","need":"Diferenças e consumo entre bomba de calor e ar inverter"},
+  {"id":"t21","cat":"geral-pt","q":"história da imigração japonesa em São Paulo bairro Liberdade","need":"História da imigração japonesa e formação da Liberdade"},
+  {"id":"t22","cat":"geral-en","q":"how do induction cooktops compare to gas for indoor air quality","need":"Evidence on indoor air quality for gas vs induction stoves"},
+  {"id":"t23","cat":"geral-en","q":"causes of the 2025 Iberian Peninsula blackout official report","need":"Official findings on the April 2025 Iberian blackout"},
+  {"id":"t24","cat":"geral-en","q":"best practices for storing sourdough starter long term","need":"Reliable methods for storing sourdough starter long term"}
+ ]
+}
