@@ -15,6 +15,7 @@ import httpx
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from metasearch import local  # noqa: E402
 
+sys.stdout.reconfigure(encoding="utf-8")  # a redirected Windows console is still cp1252
 if "--keep-systemd" not in sys.argv:
     local._systemd = lambda: False
 
@@ -60,6 +61,20 @@ try:
     assert not service.install()  # repair: nothing to download again
     print(f"repaired in {time.time() - began:.0f} s")
     assert time.time() - began < 60
+    if local.WINDOWS:  # what the next logon will do: run the command stored in the registry
+        import subprocess
+        import winreg
+
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, local.RUN_KEY) as key:
+            command = winreg.QueryValueEx(key, local.RUN_NAME)[0]
+        service.stop()
+        assert not service.answers("helper"), "stop did not stop"
+        subprocess.Popen(command)
+        deadline = time.time() + 60
+        while not all(service.answers(n) for n in local.PORTS):
+            assert time.time() < deadline, "the logon command did not bring the services back"
+            time.sleep(1)
+        print("logon command works")
     ports = service.ports().values()  # forgotten by the removal
     service.remove(purge=True)
     time.sleep(2)
