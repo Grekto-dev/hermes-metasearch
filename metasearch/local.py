@@ -174,6 +174,8 @@ class Local:
         self._venv("searxng", source / "requirements.txt")
         if WINDOWS:  # searx imports this Unix module at start and calls it only to describe a failed Valkey login, unused here
             (self.venvs["searxng"] / "Lib/site-packages/pwd.py").write_text('def getpwuid(uid):\n    raise KeyError(uid)\n', "utf-8")
+            # curl cannot open a path with accents here (C:\\Users\\João): give it one relative to the folder it runs in.
+            shutil.copyfile(self.venvs["searxng"] / "Lib/site-packages/certifi/cacert.pem", source / "cacert.pem")
         settings = self.etc / "searxng-settings.yml"
         if settings.is_file():
             old = settings.read_text("utf-8")
@@ -192,7 +194,7 @@ class Local:
             {"name": "helper", "argv": [str(_python(self.venvs["helper"])), "-I", str(self.base / "server.py")], "cwd": str(self.base),
              "env": {"METASEARCH_HELPER_PORT": str(ports["helper"]), "METASEARCH_MODELS": str(self.models)}},
             {"name": "searxng", "argv": [str(_python(self.venvs["searxng"])), "-m", "searx.webapp"], "cwd": str(self.base / "searxng"),
-             "env": {"SEARXNG_SETTINGS_PATH": str(self.etc / "searxng-settings.yml"), "PYTHONUTF8": "1"}}]
+             "env": {"SEARXNG_SETTINGS_PATH": str(self.etc / "searxng-settings.yml"), "PYTHONUTF8": "1", **({"SSL_CERT_FILE": "cacert.pem"} if WINDOWS else {})}}]
 
     def stop(self) -> None:
         if _systemd():
@@ -212,15 +214,14 @@ class Local:
 
     def _is_launcher(self, pid: int) -> bool:
         if WINDOWS:
-            query = f"(Get-CimInstance Win32_Process -Filter 'ProcessId={pid}').CommandLine"
-            line = subprocess.run(["powershell", "-NoProfile", "-Command", query], capture_output=True, text=True, errors="replace", check=False,
-                                  creationflags=subprocess.CREATE_NO_WINDOW).stdout
-        else:
-            try:
-                line = Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0", b" ").decode("utf-8", "replace")
-            except OSError:
-                return False
-        return str(self.base / "launcher.py") in line
+            # Compared inside PowerShell: its output would arrive in the console's code page, with accents changed.
+            query = f"([string](Get-CimInstance Win32_Process -Filter 'ProcessId={pid}').CommandLine).Contains($env:METASEARCH_LAUNCHER)"
+            return "True" in subprocess.run(["powershell", "-NoProfile", "-Command", query], capture_output=True, text=True, errors="replace", check=False,
+                                            env={**os.environ, "METASEARCH_LAUNCHER": str(self.base / "launcher.py")}, creationflags=subprocess.CREATE_NO_WINDOW).stdout
+        try:
+            return os.fsencode(self.base / "launcher.py") in Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+        except OSError:
+            return False
 
     def start(self) -> str:
         """Start both and make them come back at login. Returns how."""

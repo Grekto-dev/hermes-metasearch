@@ -57,8 +57,11 @@ try:
     assert "Ação e reação" in ask("/readable", page)["text"]
     found = httpx.get(service.urls()["searxng"] + "/search", params={"q": "sqlite", "format": "json"}, timeout=30, trust_env=False)
     print("SearXNG:", found.status_code, len(found.json()["results"]), "results", found.json()["unresponsive_engines"])
+    assert "SSL" not in found.text.partition('"unresponsive_engines"')[2], "SearXNG cannot read its certificates"
+    before = service.urls()
     began = time.time()
     assert not service.install()  # repair: nothing to download again
+    assert service.urls() == before, "the old services were still holding their ports"
     print(f"repaired in {time.time() - began:.0f} s")
     assert time.time() - began < 60
     if local.WINDOWS:  # what the next logon will do: run the command stored in the registry
